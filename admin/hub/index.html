@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="업무도구">
+<title>강원사업국 업무 도구</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--main:#2f6fb3;--main-d:#235a93;--bg:#f4f6f9;--line:#e1e6ee;--txt:#1f2937;--sub:#6b7280;--ok:#1f9d6b;--hd:56px}
+  body{font-family:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif;background:var(--bg);color:var(--txt);overflow:hidden}
+  header{height:var(--hd);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 20px;position:relative;z-index:5}
+  .brand{font-weight:800;font-size:17px;color:var(--main);white-space:nowrap;cursor:pointer}
+  nav{display:flex;gap:4px;height:100%;overflow-x:auto;flex:1}
+  nav button{border:0;background:none;padding:0 16px;font-size:14.5px;font-weight:600;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
+  nav button:hover{color:var(--txt);background:#f7f9fc}
+  nav button.on{color:var(--main);border-bottom-color:var(--main)}
+  nav .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d1d5db;margin-left:6px;vertical-align:middle}
+  nav .dot.ok{background:var(--ok)}
+  .popout{display:none;border:1px solid var(--line);background:#fff;color:var(--sub);padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .popout.on{display:block}
+  .popout:hover{color:var(--main);border-color:var(--main)}
+  main{height:calc(100vh - var(--hd));position:relative}
+  .view{display:none;height:100%;overflow:auto;padding:36px 20px}
+  .view.on{display:block}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:24px;margin-bottom:6px}
+  .lead{color:var(--sub);margin-bottom:28px;font-size:14.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px;min-height:180px}
+  .card:hover{border-color:var(--main);box-shadow:0 6px 18px rgba(47,111,179,.12);transform:translateY(-2px)}
+  .card .ic{font-size:30px}
+  .card .nm{font-weight:700;font-size:16px}
+  .card .ds{color:var(--sub);font-size:13px;line-height:1.5;flex:1}
+  .badge{font-size:12px;font-weight:600;align-self:flex-start;padding:3px 9px;border-radius:20px;background:#f1f3f6;color:var(--sub)}
+  .badge.ok{background:#e6f6ef;color:var(--ok)}
+  .badge.ext{background:#eef4fb;color:var(--main)}
+  .frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+  .frame.on{display:block}
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;max-width:560px;margin:40px auto;text-align:center}
+  .box .ic{font-size:40px;margin-bottom:10px}
+  .box h2{font-size:19px;margin-bottom:8px}
+  .box p{color:var(--sub);font-size:14px;line-height:1.6;margin-bottom:20px}
+  .btn{border:0;background:var(--main);color:#fff;padding:11px 20px;border-radius:9px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--main-d)}
+  .btn.gray{background:#eef1f5;color:var(--txt)}
+  .btn.gray:hover{background:#e2e7ee}
+  .btn.sm{padding:7px 12px;font-size:13px}
+  .set{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px;margin-bottom:20px}
+  .row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .ic{font-size:24px}
+  .row .info{flex:1;min-width:0}
+  .row .nm{font-weight:700;font-size:15px}
+  .row .st{font-size:12.5px;color:var(--sub);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .st.ok{color:var(--ok)}
+  .row .acts{display:flex;gap:6px}
+  h3{font-size:16px;margin:4px 0 12px}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit}
+  input[type=text]:focus{outline:2px solid #c8dbef;border-color:var(--main)}
+  .help{background:#fffbea;border:1px solid #f3e3a1;border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.7;color:#6b5a14;margin-top:28px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:11px 20px;border-radius:9px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1}
+  @media (max-width:700px){header{gap:10px;padding:0 10px}.brand{display:none}nav button{padding:0 11px;font-size:14px}.view{padding:24px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" onclick="go('home')">강원사업국 업무 도구</div>
+  <nav id="tabs"></nav>
+  <button class="popout" id="popout" onclick="popOut()">↗ 새 창으로</button>
+</header>
+<main id="main">
+  <section class="view" id="v-home"></section>
+  <section class="view" id="v-setup"></section>
+  <section class="view" id="v-settings"></section>
+</main>
+<input type="file" id="picker" accept=".html,.htm" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+/* url이 있는 도구는 웹사이트를 바로 열고, 없는 도구는 PC의 HTML 파일을 연결해서 열어요 */
+const TOOLS = [
+  {id:'progress',  icon:'📈', name:'진도점검 대시보드',  desc:'CS노순표 + 디지털 학습현황으로 교사·과목·단계·요일별 진도 조회'},
+  {id:'unlearned', icon:'📋', name:'미학습과목 대시보드', desc:'CS노순표 + 미학습과목조회로 교사별·요일별 미학습 회원 확인'},
+  {id:'challenge', icon:'🏆', name:'도전교사 활동 양식',  desc:'CS노순표로 월 도전교사 활동 엑셀 양식 자동 작성'},
+  {id:'consult',   icon:'💬', name:'상담문자 도우미',     desc:'방문 상담 안내 문자를 만들어 바로 복사', url:'../consult/'},
+  {id:'install',   icon:'📱', name:'앱 설치 안내',        desc:'스마트구몬N 가입·설치 안내 문자와 표시 이미지', url:'../consult/#install'},
+  {id:'sticker',   icon:'⭐', name:'칭찬스티커판 관리',   desc:'선생님 등록, 현황 조회, 행사 설정과 참여 체크', url:'../../sticker/admin/'}
+];
+const files = {};      // id -> {name, html, date}
+const frames = {};     // id -> iframe
+let current = 'home';
+
+const tool = id => TOOLS.find(t=>t.id===id);
+const ready = t => !!(t.url || files[t.id]);
+
+/* ---------- 저장소 (IndexedDB) ---------- */
+let db = null;
+function openDB(){
+  return new Promise(res=>{
+    try{
+      const r = indexedDB.open('kumon-work-tools',1);
+      r.onupgradeneeded = ()=> r.result.createObjectStore('files',{keyPath:'id'});
+      r.onsuccess = ()=>{db=r.result;res()};
+      r.onerror = ()=>res();
+    }catch(e){res()}
+  });
+}
+function dbAll(){
+  return new Promise(res=>{
+    if(!db) return res([]);
+    const q = db.transaction('files').objectStore('files').getAll();
+    q.onsuccess=()=>res(q.result||[]); q.onerror=()=>res([]);
+  });
+}
+function dbPut(o){ if(db) try{db.transaction('files','readwrite').objectStore('files').put(o)}catch(e){} }
+function dbDel(id){ if(db) try{db.transaction('files','readwrite').objectStore('files').delete(id)}catch(e){} }
+
+const ls = {
+  get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+function gpt(){ return {name:ls.get('gptName','GPT 업무 양식'), url:ls.get('gptUrl','')} }
+
+/* ---------- 화면 그리기 ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(d){const t=new Date(d);return `${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()}`}
+
+function renderTabs(){
+  const g = gpt();
+  let h = `<button data-v="home">🏠 홈</button>`;
+  TOOLS.forEach(t=>{ h += `<button data-v="${t.id}">${t.name}<span class="dot ${ready(t)?'ok':''}"></span></button>` });
+  h += `<button data-v="gpt">${esc(g.name)} ↗</button>`;
+  h += `<button data-v="settings">⚙ 설정</button>`;
+  const nav = document.getElementById('tabs');
+  nav.innerHTML = h;
+  nav.querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>go(b.dataset.v);
+    if(b.dataset.v===current) b.classList.add('on');
+  });
+  const t = tool(current);
+  document.getElementById('popout').classList.toggle('on', !!(t && t.url));
+}
+
+function renderHome(){
+  const g = gpt();
+  let cards = TOOLS.map(t=>`
+    <div class="card" onclick="go('${t.id}')">
+      <div class="ic">${t.icon}</div><div class="nm">${t.name}</div>
+      <div class="ds">${t.desc}</div>
+      <span class="badge ${ready(t)?'ok':''}">${ready(t)?'● 바로 열기':'파일 연결 필요'}</span>
+    </div>`).join('');
+  cards += `
+    <div class="card" onclick="go('gpt')">
+      <div class="ic">🤖</div><div class="nm">${esc(g.name)}</div>
+      <div class="ds">GPT 사이트에서 만든 업무 양식 (새 창으로 열림)</div>
+      <span class="badge ${g.url?'ext':''}">${g.url?'↗ 새 창 열기':'링크 등록 필요'}</span>
+    </div>`;
+  document.getElementById('v-home').innerHTML = `
+    <div class="wrap">
+      <h1>강원사업국 업무 도구</h1>
+      <p class="lead">사용할 도구를 고르세요. 위쪽 탭으로 언제든 도구를 바꿀 수 있고, 작업하던 화면은 탭을 바꿔도 그대로 남아 있어요.</p>
+      <div class="grid">${cards}</div>
+      <div class="help">
+        <b>처음 한 번만 해주세요</b><br>
+        ① 대시보드 카드를 눌러 <b>[파일 연결하기]</b> → 받아둔 해당 도구 HTML 파일을 선택<br>
+        ② GPT 양식은 <b>⚙ 설정</b>에서 링크(주소)를 붙여넣기<br>
+        상담문자·앱 설치 안내·칭찬스티커 관리는 연결 없이 바로 열려요. 아이패드는 사파리 공유 → <b>홈 화면에 추가</b>로 앱처럼 쓰세요.
+      </div>
+    </div>`;
+}
+
+function renderSetup(id){
+  const t = tool(id);
+  document.getElementById('v-setup').innerHTML = `
+    <div class="box">
+      <div class="ic">${t.icon}</div>
+      <h2>${t.name} 파일을 연결해 주세요</h2>
+      <p>받아둔 <b>${t.name}</b> HTML 파일을 한 번만 선택하면,<br>다음부터는 이 화면에서 바로 열려요.</p>
+      <button class="btn" onclick="pick('${id}')">📂 파일 연결하기</button>
+    </div>`;
+}
+
+function renderSettings(){
+  const g = gpt();
+  const rows = TOOLS.map(t=>{
+    if(t.url) return `<div class="row">
+      <div class="ic">${t.icon}</div>
+      <div class="info"><div class="nm">${t.name}</div>
+        <div class="st ok">바로 열림 (연결 필요 없음)</div></div>
+      <div class="acts"><button class="btn sm gray" onclick="window.open('${t.url}','_blank')">새 창</button></div></div>`;
+    const f = files[t.id];
+    return `<div class="row">
+      <div class="ic">${t.icon}</div>
+      <div class="info"><div class="nm">${t.name}</div>
+        <div class="st ${f?'ok':''}">${f?`연결됨 · ${esc(f.name)} · ${fmt(f.date)}`:'연결 안 됨'}</div></div>
+      <div class="acts">
+        <button class="btn sm" onclick="pick('${t.id}')">${f?'다시 연결':'연결하기'}</button>
+        ${f?`<button class="btn sm gray" onclick="unlink('${t.id}')">해제</button>`:''}
+      </div></div>`;
+  }).join('');
+  document.getElementById('v-settings').innerHTML = `
+    <div class="wrap" style="max-width:720px">
+      <h1>설정</h1><p class="lead">도구 파일 연결과 GPT 양식 링크를 관리해요.</p>
+      <h3>업무 도구</h3>
+      <div class="set">${rows}</div>
+      <h3>GPT 업무 양식</h3>
+      <div class="set" style="padding:6px 22px 22px">
+        <label>탭에 보일 이름</label>
+        <input type="text" id="gName" value="${esc(g.name)}" placeholder="예: 상담일지 양식">
+        <label>링크 (주소)</label>
+        <input type="text" id="gUrl" value="${esc(g.url)}" placeholder="https://chatgpt.com/g/...">
+        <div style="margin-top:16px"><button class="btn" onclick="saveGpt()">저장</button></div>
+      </div>
+    </div>`;
+}
+
+/* ---------- 이동 ---------- */
+function go(v){
+  if(v==='gpt'){
+    const g = gpt();
+    if(g.url){ window.open(g.url,'_blank'); return; }
+    toast('GPT 양식 링크를 먼저 등록해 주세요'); v='settings';
+  }
+  current = v;
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+  Object.values(frames).forEach(f=>f.classList.remove('on'));
+
+  const t = tool(v);
+  if(v==='home'){ renderHome(); show('v-home'); }
+  else if(v==='settings'){ renderSettings(); show('v-settings'); }
+  else if(t && ready(t)){ openFrame(v); }
+  else { renderSetup(v); show('v-setup'); }
+  renderTabs();
+}
+function show(id){ document.getElementById(id).classList.add('on') }
+
+function openFrame(id){
+  if(!frames[id]){
+    const t = tool(id);
+    const f = document.createElement('iframe');
+    f.className = 'frame';
+    f.title = t.name;
+    f.setAttribute('allow','clipboard-write; clipboard-read');
+    if(t.url) f.src = t.url; else f.srcdoc = files[id].html;
+    document.getElementById('main').appendChild(f);
+    frames[id] = f;
+  }
+  frames[id].classList.add('on');
+}
+function dropFrame(id){ if(frames[id]){ frames[id].remove(); delete frames[id]; } }
+function popOut(){ const t = tool(current); if(t && t.url) window.open(t.url,'_blank'); }
+
+/* ---------- 파일 연결 ---------- */
+const picker = document.getElementById('picker');
+function pick(id){ picker.dataset.target=id; picker.value=''; picker.click(); }
+picker.onchange = async ()=>{
+  const file = picker.files[0], id = picker.dataset.target;
+  if(!file) return;
+  const html = await file.text();
+  if(!/<html|<script|<body/i.test(html)){ toast('HTML 도구 파일이 아닌 것 같아요'); return; }
+  const o = {id, name:file.name, html, date:Date.now()};
+  files[id] = o; dbPut(o); dropFrame(id);
+  toast(`${tool(id).name} 연결 완료`);
+  go(current==='settings' ? 'settings' : id);
+};
+function unlink(id){
+  if(!confirm('이 도구의 연결을 해제할까요?')) return;
+  delete files[id]; dbDel(id); dropFrame(id); go('settings');
+}
+function saveGpt(){
+  let url = document.getElementById('gUrl').value.trim();
+  if(url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+  ls.set('gptName', document.getElementById('gName').value.trim() || 'GPT 업무 양식');
+  ls.set('gptUrl', url);
+  toast('저장했어요'); go('settings');
+}
+
+let tt;
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
+
+/* ---------- 시작 ---------- */
+(async()=>{
+  await openDB();
+  (await dbAll()).forEach(o=>files[o.id]=o);
+  go('home');
+})();
+</script>
+</body>
+</html>
