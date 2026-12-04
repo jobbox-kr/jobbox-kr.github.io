@@ -72,6 +72,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
 details p{font-size:12px;color:var(--muted);margin:8px 0 0}
 .sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
+.feedback{text-align:center;color:var(--muted);font-size:13px;margin:28px 0 0;line-height:1.7}.feedback a{color:var(--ink);font-weight:700;white-space:nowrap}
 /* 상단 탭 */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px;max-width:640px}
 .tabs button{background:var(--surface);color:var(--muted);box-shadow:var(--shadow);border:2px solid transparent;border-radius:16px;padding:12px 10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
@@ -272,6 +273,7 @@ canvas{display:block;width:100%;height:auto}
     </section>
   </div>
   </div>
+  <p class="feedback">사용하시다가 수정사항 발견하시면 <a href="mailto:606549@kyowon.co.kr?subject=%5B%EC%83%81%EB%8B%B4%EB%AC%B8%EC%9E%90%20%EB%8F%84%EC%9A%B0%EB%AF%B8%5D%20%EC%88%98%EC%A0%95%EC%82%AC%ED%95%AD">606549@kyowon.co.kr</a> 로 메일주세요.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id), key='kumon.consult.branch.v1';let savedBranch='',savedPhone='',timer;
