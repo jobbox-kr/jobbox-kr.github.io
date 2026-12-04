@@ -11,7 +11,7 @@
 :root{--bg:#F3F8EC;--bg2:#E3F1D3;--card:#fff;--ink:#24321D;--muted:#6D7B64;--accent:#6DBB5A;--butter:#FFF2BF;--sky:#D3EDF9;--pink:#FDE0E6;--lav:#E9E3FB;--shadow:0 4px 18px rgba(70,110,40,.08)}
 @media (prefers-color-scheme:dark){:root{--bg:#131911;--bg2:#1B2617;--card:#1E271A;--ink:#EAF2E2;--muted:#A3B29A;--accent:#8FD47B;--butter:#3B3317;--sky:#1D3846;--pink:#43232B;--lav:#2E2846;--shadow:0 4px 18px rgba(0,0,0,.3);color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg) linear-gradient(180deg,var(--bg2),var(--bg) 320px) no-repeat;color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+body{margin:0;min-height:100vh;word-break:keep-all;background:var(--bg) linear-gradient(180deg,var(--bg2),var(--bg) 320px) no-repeat;color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
 .wrap{max-width:560px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
 h1{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:30px;margin:0}
 .sub{margin:0 0 6px;color:var(--muted);font-size:14px}
@@ -25,16 +25,33 @@ h1{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:30px;marg
 .tip{background:var(--butter);border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--ink)}
 .tip b{display:block;margin-bottom:2px}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+.news{position:relative;background:linear-gradient(135deg,#FFE7EC,#FFF4CC);border:2px solid #F2A3B3;border-radius:22px;padding:16px 18px 14px;box-shadow:var(--shadow)}
+.news h2{margin:0 0 8px;font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:19px;display:flex;align-items:center;gap:8px;color:#24321D}
+.news h2 span{font-family:"Noto Sans KR",sans-serif;font-size:11px;font-weight:700;color:#fff;background:#E8456A;border-radius:999px;padding:3px 9px}
+.news ul{margin:0;padding-left:20px;font-size:14px;line-height:1.75;color:#24321D}
+.news li b{color:#C0335A}
+.new{font-style:normal;display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.3px;color:#fff;background:#E8456A;border-radius:999px;padding:2px 7px;animation:pop 1.6s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.new{animation:none}}
+.tool.hot{outline:2px solid #F2A3B3}
 .feedback{margin-top:2px;line-height:1.7}.feedback a{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>학부모 문자 도구</h1>
-  <p class="sub">상담·설치 안내 문자를 만들어 바로 보내요</p>
+  <p class="sub">상담·설치·행사 안내 문자를 만들어 바로 보내요</p>
+  <section class="news" id="news" data-until="2026-12-19">
+    <h2>🆕 새로 추가됐어요 <span>12월 5일</span></h2>
+    <ul>
+      <li><b>무료체험 이벤트 안내</b> 문자가 생겼어요. 행사 포스터와 함께 보낼 수 있어요.</li>
+      <li><b>방문 상담 안내</b>에도 이미지를 함께 보낼 수 있어요.</li>
+      <li>상담 문자에 <b>온공(온전한 공부)</b> 안내 링크가 추가됐어요.</li>
+    </ul>
+  </section>
   <a class="tool p" href="../admin/consult/">
     <span class="ico">💬</span>
-    <span class="txt"><b>방문 상담 안내</b><small>상담 일시·장소를 넣으면 안내 문자가 만들어져요</small></span>
+    <span class="txt"><b>방문 상담 안내<em class="new" data-new>NEW</em></b><small>상담 일시·장소를 넣고 이미지와 함께 보내요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
   <a class="tool b" href="../admin/consult/#install">
@@ -42,14 +59,16 @@ h1{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:30px;marg
     <span class="txt"><b>스마트구몬N 설치 안내</b><small>회원번호와 설치할 앱을 골라 문자·이미지를 보내요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
-  <a class="tool g" href="../admin/consult/#event">
+  <a class="tool g hot" href="../admin/consult/#event">
     <span class="ico">🎉</span>
-    <span class="txt"><b>무료체험 이벤트 안내</b><small>행사 일시·장소·내용을 넣고 포스터와 함께 보내요</small></span>
+    <span class="txt"><b>무료체험 이벤트 안내<em class="new" data-new>NEW</em></b><small>행사 일시·장소·내용을 넣고 포스터와 함께 보내요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
   <div class="tip"><b>처음 쓰실 때</b>방문 상담 안내 화면에서 <b style="display:inline">지국명과 전화번호</b>를 한 번 저장해 주세요. 이 휴대폰에만 저장되고, 모든 문자에 자동으로 들어가요. 학생 정보는 저장되지 않아요.</div>
   <p class="foot">즐겨찾기나 홈 화면에 추가해 두면 편해요</p>
   <p class="foot feedback">사용하시다가 수정사항 발견하시면<br><a href="mailto:606549@kyowon.co.kr?subject=%5B%ED%95%99%EB%B6%80%EB%AA%A8%20%EB%AC%B8%EC%9E%90%20%EB%8F%84%EA%B5%AC%5D%20%EC%88%98%EC%A0%95%EC%82%AC%ED%95%AD">606549@kyowon.co.kr</a> 로 메일주세요.</p>
 </main>
+<script>/* 새 소식은 data-until 날짜까지만 보여요 */
+(function(){var n=document.getElementById('news');if(!n)return;var u=new Date(n.dataset.until+'T23:59:59');if(new Date()>u){n.remove();document.querySelectorAll('[data-new]').forEach(function(e){e.remove()});document.querySelectorAll('.hot').forEach(function(e){e.classList.remove('hot')})}})();</script>
 </body>
 </html>
