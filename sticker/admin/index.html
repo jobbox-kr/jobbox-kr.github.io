@@ -329,8 +329,9 @@ function makeCore(st) {
     });
   }
   function mePayload(t) {
-    var aw = st.all('Awards').filter(function (a) { return a.teacherId === t.id; });
     var ms = st.all('Members').filter(function (m) { return m.teacherId === t.id; });
+    var mine = {}; ms.forEach(function (m) { mine[m.id] = 1; });
+    var aw = st.all('Awards').filter(function (a) { return mine[a.memberId]; });
     var since = kstDate(Date.now() - 60 * 864e5);
     var evs = events().filter(function (e) { return (e.scope === 'all' || e.scope === String(t.district)) && e.end >= since; });
     var bds = st.all('Boards').filter(function (b) { return b.teacherId === t.id && isActive(b); }).map(pubB)
@@ -485,8 +486,9 @@ function makeCore(st) {
     cancel: function (r) {
       var t = teacherAuth(r);
       return st.locked(function () {
-        var a = st.all('Awards').filter(function (x) { return x.id === r.aid && x.teacherId === t.id; })[0];
-        if (!a) fail('기록을 찾을 수 없어요.');
+        var a = byId('Awards', r.aid);
+        var am = a && byId('Members', a.memberId);
+        if (!a || !am || am.teacherId !== t.id) fail('기록을 찾을 수 없어요.');
         if (a.status !== 'cancel') { a.status = 'cancel'; a.delAt = Date.now(); st.update('Awards', a); }
         return mePayload(t);
       });
@@ -538,6 +540,22 @@ function makeCore(st) {
       return st.locked(function () {
         var t = byId('Teachers', r.tid); if (!t) fail('선생님 정보를 찾을 수 없어요.');
         t.active = !!r.active; st.update('Teachers', t);
+        return adminPayload(a);
+      });
+    },
+
+    memberMove: function (r) {
+      var a = adminAuth(r);
+      var ids = Array.isArray(r.mids) ? r.mids.map(String) : [];
+      if (!ids.length) fail('옮길 회원을 골라 주세요.');
+      return st.locked(function () {
+        var to = byId('Teachers', r.to);
+        if (!to || !isActive(to)) fail('받을 선생님을 찾을 수 없어요.');
+        var list = ids.map(function (id) { var m = byId('Members', id); if (!m) fail('회원을 찾을 수 없어요.'); return m; });
+        var names = {}; st.all('Members').forEach(function (m) { if (m.teacherId === to.id && isActive(m)) names[String(m.name)] = 1; });
+        var dup = list.filter(function (m) { return m.teacherId !== to.id && isActive(m) && names[String(m.name)]; }).map(function (m) { return String(m.name); });
+        if (dup.length) fail(String(to.name) + ' 선생님에게 같은 이름의 회원이 있어요: ' + dup.join(', ') + '. 이름을 구분한 뒤 옮겨 주세요.');
+        list.forEach(function (m) { if (m.teacherId !== to.id) { m.teacherId = to.id; st.update('Members', m); } });
         return adminPayload(a);
       });
     },
@@ -614,7 +632,6 @@ function makeCore(st) {
     }
   };
 }
-
 </script>
 <script>
 (() => {
@@ -696,7 +713,7 @@ async function api(action, payload = {}){
 // ---------- state ----------
 const sess = lsJSON('stk_sess'), asess = lsJSON('stk_asess');
 const S = {
-  teachers: [], admins: [], loaded:false, loadErr:'',
+  teachers: [], admins: [], loaded:false, loadErr:'', mvFrom:'', mvTo:'', mvSel:{}, mvAsk:false,
   mode: null,
   tid: sess?.tid || null, token: sess?.token || null, teacher: null, members: [], tevents: [],
   aid: asess?.aid || null, atoken: asess?.atoken || null, adm: null,
@@ -809,7 +826,7 @@ function render(){
   renderTop();
   let html;
   if (S.mode === 'teacher') html = S.tab === 'members' ? membersView() : S.tab === 'records' ? recordsView() : S.tab === 'boards' ? boardsTabView() : boardView();
-  else if (S.mode === 'admin') html = S.atab === 'events' ? eventsView() : S.atab === 'teachers' ? teachersView() : S.atab === 'admins' ? adminsView() : recentView();
+  else if (S.mode === 'admin') html = S.atab === 'events' ? eventsView() : S.atab === 'teachers' ? teachersView() : S.atab === 'admins' ? adminsView() : S.atab === 'move' ? moveView() : recentView();
   else html = (PAGE === 'admin' || (PAGE === 'all' && S.login.mode === 'admin')) ? adminLoginView() : loginView();
   const ae = document.activeElement; const fid = ae && ae.id && app.contains(ae) ? ae.id : null;
   const selr = fid && 'selectionStart' in ae ? [ae.selectionStart, ae.selectionEnd] : null;
@@ -823,7 +840,7 @@ function renderTop(){
     tabs = [['board','스티커판'],['boards','판 관리'],['members','회원'],['records','기록']].map(([k,l]) => `<button class="tab" role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${l}</button>`);
     whoEl.innerHTML = `<span>${esc(tLabel(S.teacher))} 선생님</span><button class="linkbtn" data-act="teacherOut">나가기</button>`;
   } else if (S.mode === 'admin') {
-    const list = [['recent','평소 현황'],['events','행사']];
+    const list = [['recent','평소 현황'],['events','행사'],['move','회원 이동']];
     if (S.adm.me.master) list.push(['teachers','선생님'],['admins','관리자']);
     tabs = list.map(([k,l]) => `<button class="tab" role="tab" aria-selected="${S.atab===k}" data-act="atab" data-v="${k}">${l}</button>`);
     whoEl.innerHTML = `<span>${S.adm.me.master ? '마스터' : esc(S.adm.me.name)} 관리자${S.adm.me.district ? ' · '+esc(S.adm.me.district) : ''}</span><button class="linkbtn" data-act="refresh">새로고침</button><button class="linkbtn" data-act="adminOut">나가기</button>`;
@@ -1288,6 +1305,43 @@ function teachersView(){
   </div>`;
 }
 
+// ----- admin: move members -----
+function moveView(){
+  const T = S.adm.teachers.filter(t=>t.active);
+  const inD = t => S.aDistrict==='all' || t.district===S.aDistrict;
+  const sortT = arr => arr.slice().sort((a,b)=> a.district.localeCompare(b.district,'ko') || a.name.localeCompare(b.name,'ko'));
+  const cnt = {}; S.adm.members.forEach(m => { if (m.active) cnt[m.teacherId] = (cnt[m.teacherId]||0)+1; });
+  const opt = (t, sel) => `<option value="${t.id}" ${sel===t.id?'selected':''}>${esc(t.district)} · ${esc(t.name)} (${cnt[t.id]||0}명)</option>`;
+  const groupOpts = (arr, sel) => { const by = {}; sortT(arr).forEach(t => (by[t.district] = by[t.district] || []).push(t));
+    return Object.keys(by).map(d => `<optgroup label="${esc(d)}">${by[d].map(t=>opt(t, sel)).join('')}</optgroup>`).join(''); };
+  const from = T.find(t=>t.id===S.mvFrom);
+  const mems = from ? S.adm.members.filter(m=>m.teacherId===from.id).sort((a,b)=> (b.active-a.active) || a.name.localeCompare(b.name,'ko')) : [];
+  const sel = S.mvSel; const nSel = mems.filter(m=>sel[m.id]).length;
+  const to = T.find(t=>t.id===S.mvTo && t.id!==S.mvFrom);
+  const total = m => m.awards.reduce((s,a)=>s+(CAT[a.cat]?.n||0),0);
+  return `<div class="stack">
+    <div class="sec-title"><h2>회원 이동</h2>${districtFilter()}</div>
+    <p class="small muted" style="margin:0">담당 선생님이 바뀐 회원을 다른 선생님에게 옮겨요. 지금까지 모은 스티커, 칭찬 한마디, 행사 참여 기록은 회원을 따라 함께 옮겨져요.</p>
+    <div class="card stack">
+      <h3>1. 보내는 선생님</h3>
+      <select id="mvf" data-in="mvFrom" aria-label="보내는 선생님"><option value="">선생님 선택</option>${groupOpts(T.filter(t=>inD(t) || t.id===S.mvFrom), S.mvFrom)}</select>
+      ${from ? (mems.length ? `<div class="row between"><span class="small muted">옮길 회원을 눌러 고르세요 · <b class="num">${nSel}</b>명 선택</span>
+          <div class="row"><button class="btn sm" data-act="mvAll">${nSel===mems.length ? '모두 해제' : '모두 선택'}</button></div></div>
+        <div class="list">${mems.map(m => `<div class="li"><div class="main"><b>${esc(m.name)}${m.active ? '' : ' <span class="pill">중지</span>'}</b><span class="small muted num">스티커 ${total(m)}개</span></div>
+          <button class="chk" aria-pressed="${!!sel[m.id]}" data-act="mvPick" data-v="${m.id}">${sel[m.id] ? '선택됨' : '선택'}</button></div>`).join('')}</div>`
+        : `<div class="empty">이 선생님에게 등록된 회원이 없어요.</div>`) : `<div class="empty">회원을 보낼 선생님을 먼저 골라 주세요.</div>`}
+    </div>
+    <div class="card stack">
+      <h3>2. 받는 선생님</h3>
+      <select id="mvt" data-in="mvTo" aria-label="받는 선생님" ${from?'':'disabled'}><option value="">선생님 선택</option>${groupOpts(T.filter(t=>t.id!==S.mvFrom), S.mvTo)}</select>
+      ${S.mvAsk && from && to && nSel ? `<div class="notice"><b>${esc(from.name)}</b> 선생님 회원 <b>${nSel}명</b>을 <b>${esc(to.district)} · ${esc(to.name)}</b> 선생님에게 옮길까요?</div>
+        <div class="row" style="justify-content:flex-end"><button class="btn" data-act="mvNo">취소</button><button class="btn primary" data-act="mvYes">옮기기</button></div>`
+        : `<div class="row" style="justify-content:flex-end"><button class="btn primary" data-act="mvAsk" ${from && to && nSel ? '' : 'disabled'}>${nSel ? nSel+'명 ' : ''}옮기기</button></div>`}
+    </div>
+    <p class="small muted" style="margin:0">옮긴 뒤에는 받은 선생님 화면에 바로 나타나고, 보낸 선생님 화면에서는 사라져요. 실수로 옮겼다면 같은 방법으로 다시 옮기면 돼요.</p>
+  </div>`;
+}
+
 // ----- admin: admins (master) -----
 function adminsView(){
   const f = S.adForm, list = S.adm.admins || [], ds = admDistricts();
@@ -1579,6 +1633,20 @@ async function act(a, v, el){
     case 'tOffAsk': S.tConfirm = v; render(); break;
     case 'tOffNo': S.tConfirm = null; render(); break;
     case 'tOffYes': run('저장 중…', async () => { applyAdmin(await api('teacherActive', {...A(), tid:v, active:false})); S.tConfirm = null; toast('사용 중지했어요'); }); break;
+    case 'mvPick': { S.mvSel[v] = !S.mvSel[v]; if (!S.mvSel[v]) delete S.mvSel[v]; S.mvAsk = false; render(); break; }
+    case 'mvAll': {
+      const ms = S.adm.members.filter(m=>m.teacherId===S.mvFrom), all = ms.every(m=>S.mvSel[m.id]);
+      S.mvSel = {}; if (!all) ms.forEach(m => S.mvSel[m.id] = true); S.mvAsk = false; render(); break;
+    }
+    case 'mvAsk': S.mvAsk = true; render(); break;
+    case 'mvNo': S.mvAsk = false; render(); break;
+    case 'mvYes': {
+      const mids = Object.keys(S.mvSel).filter(id => S.adm.members.some(m=>m.id===id && m.teacherId===S.mvFrom));
+      const to = S.adm.teachers.find(t=>t.id===S.mvTo);
+      if (!mids.length || !to) return;
+      run('옮기는 중…', async () => { applyAdmin(await api('memberMove', {...A(), mids, to:S.mvTo})); S.mvSel = {}; S.mvAsk = false; toast(`${mids.length}명을 ${to.name} 선생님에게 옮겼어요`); });
+      break;
+    }
     case 'tOn': run('저장 중…', async () => { applyAdmin(await api('teacherActive', {...A(), tid:v, active:true})); }); break;
     // admins (master)
     case 'adAdd': {
@@ -1618,7 +1686,8 @@ document.addEventListener('input', e => {
     else if (root === 'tForm') { if (!S.tForm) { const ds0 = admDistricts(), defD = S.aDistrict !== 'all' ? S.aDistrict : (S.adm.me.district || ''); S.tForm = {id:'', district: ds0.includes(defD) ? defD : '', name:'', pin:''}; } S.tForm[sub] = v; }
     else if (root === 'adForm') { S.adForm[sub] = v; }
     else if (root === 'bForm') { S.bForm[sub] = v; }
-  } else { S[k] = v; if (k === 'recFilter' || k === 'aDistrict' || k === 'attQ' || k === 'memberQ') render(); }
+  } else if (k === 'mvFrom' || k === 'mvTo') { S[k] = v; if (k === 'mvFrom') { S.mvSel = {}; if (S.mvTo === v) S.mvTo = ''; } S.mvAsk = false; render(); }
+  else { S[k] = v; if (k === 'recFilter' || k === 'aDistrict' || k === 'attQ' || k === 'memberQ') render(); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.classList?.contains('evcard')) { act('evPick', e.target.dataset.v, e.target); return; }
@@ -1629,7 +1698,6 @@ document.addEventListener('keydown', e => {
 
 boot();
 })();
-
 </script>
 </body>
 </html>
