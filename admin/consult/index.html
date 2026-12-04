@@ -50,8 +50,10 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 16px;dis
 .saved:empty{display:none}
 label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
 input,select,textarea{width:100%;min-width:0;background:var(--sunk);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:46px}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;background:var(--surface)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .field{margin-bottom:14px;min-width:0}
 button{cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700}
 .primary{background:var(--accent);color:var(--accent-ink);width:100%;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}
@@ -152,15 +154,25 @@ canvas{display:block;width:100%;height:auto}
           <div class="subtle">날짜를 선택하면 요일과 오전·오후가 자동으로 표시됩니다.</div>
         </form>
       </section>
+      <section class="card s3">
+        <h2><span class="step">03</span>함께 보낼 이미지 <span class="saved" id="cPosterTag"></span></h2>
+        <div class="poster">
+          <div class="empty" id="cPosterEmpty">안내자료나 홍보 이미지를 골라주세요 (선택)</div>
+          <img id="cPosterImg" alt="함께 보낼 안내 이미지" hidden>
+          <input id="cPoster" type="file" accept="image/*" class="sr">
+          <div class="actions" style="margin-top:0"><button class="secondary" id="cPick" type="button" style="flex:1">📷 이미지 고르기</button><button class="secondary" id="cClearImg" type="button" hidden>빼기</button></div>
+        </div>
+        <div class="subtle">고른 이미지는 다음 학생으로 넘어가도 그대로 남아요.</div>
+      </section>
     </div>
     <section class="card preview">
       <h2>문자 미리보기 <span class="tag">입력 즉시 반영</span></h2>
       <p class="meta">필요하면 아래 문구를 직접 수정한 후 복사할 수 있어요.</p>
       <label for="message" class="sr">안내 문자 내용</label>
       <textarea id="message" spellcheck="false"></textarea>
-      <div class="actions"><button class="primary" id="copy" type="button">문자 복사</button><button class="secondary" id="reset" type="button">다음 학생</button></div>
+      <div class="actions wrap"><button class="primary" id="cShare" type="button">카톡·문자로 보내기</button><button class="secondary" id="copy" type="button">문자 복사</button><button class="secondary" id="reset" type="button">다음 학생</button></div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
-      <details><summary>저장 안내</summary><p>지국명과 전화번호만 이 브라우저에 저장합니다. 학생 정보는 저장하지 않으며, 새로고침하거나 다음 학생을 누르면 지워집니다. 다른 기기·브라우저에서는 지국 정보를 다시 저장해주세요. 브라우저 데이터를 삭제하면 저장한 지국 정보도 지워집니다.</p></details>
+      <details><summary>보내는 방법 · 저장 안내</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열리고, 이미지를 골랐다면 문구와 함께 가요. 글이 빠지면 미리 복사된 문구를 붙여넣어주세요. 지국명과 전화번호만 이 브라우저에 저장합니다. 학생 정보는 저장하지 않으며, 새로고침하거나 다음 학생을 누르면 지워집니다. 다른 기기·브라우저에서는 지국 정보를 다시 저장해주세요. 브라우저 데이터를 삭제하면 저장한 지국 정보도 지워집니다.</p></details>
     </section>
   </div>
   </div>
@@ -384,7 +396,7 @@ $('iReset').addEventListener('click',()=>{$('iName').value='';$('iNo').value='';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$('paneInstall').hidden)iDraw()});
 
 /* ===== 행사 안내 (무료체험 이벤트) ===== */
-const eKey='kumon.consult.event.v1',E_FIELDS=['eDate','eStart','eEnd','ePlace','eContent'];let eEdited=false,ePosterFile=null,ePosterUrl='';
+const eKey='kumon.consult.event.v1',E_FIELDS=['eDate','eStart','eEnd','ePlace','eContent'];let eEdited=false;
 function eStatus(t,err=false){$('eStatus').textContent=t;$('eStatus').classList.toggle('error',err)}
 function eBranch(){const o=org(),p=$('phone').value.trim();$('eBranchLine').innerHTML=o?`보내는 곳: <b>${o.replace(/</g,'&lt;')}</b>${p?' · '+p.replace(/</g,'&lt;'):''} <span style="opacity:.8">(방문 상담 탭에서 변경)</span>`:'지국 정보가 없어요. <b>방문 상담</b> 탭에서 지국명과 전화번호를 저장하면 문자에 들어가요.'}
 function eLoad(){try{const x=JSON.parse(localStorage.getItem(eKey)||'null');if(x)E_FIELDS.forEach(id=>{if(typeof x[id]==='string')$(id).value=x[id]})}catch(e){}}
@@ -412,20 +424,28 @@ function eRender(force){if(force||!eEdited){$('eMessage').value=eBuild();eEdited
 $('eMessage').addEventListener('input',()=>{eEdited=true});
 E_FIELDS.forEach(id=>$(id).addEventListener('input',()=>{eEdited=false;eSave();eRender()}));
 ['branch','phone'].forEach(id=>$(id).addEventListener('input',()=>{eBranch();if(!eEdited)eRender()}));
-function eSetPoster(file){if(ePosterUrl)URL.revokeObjectURL(ePosterUrl);ePosterFile=file||null;ePosterUrl=file?URL.createObjectURL(file):'';$('ePosterImg').hidden=!file;$('ePosterEmpty').hidden=!!file;$('eClearImg').hidden=!file;$('ePosterTag').textContent=file?'이미지 첨부됨':'';$('ePick').textContent=file?'📷 다른 이미지로':'📷 이미지 고르기';if(file)$('ePosterImg').src=ePosterUrl;else $('ePosterImg').removeAttribute('src')}
-$('ePick').addEventListener('click',()=>$('ePoster').click());
-$('ePoster').addEventListener('change',()=>{const f=$('ePoster').files[0];if(!f)return;if(!/^image\//.test(f.type)){eStatus('이미지 파일만 고를 수 있어요.',true);return}eSetPoster(f);$('ePoster').value='';eStatus('이미지를 넣었어요.')});
-$('eClearImg').addEventListener('click',()=>{eSetPoster(null);eStatus('이미지를 뺐어요.')});
+/* 이미지 첨부 칸 (방문 상담·행사 안내 공용) */
+function makePoster(x,say){let file=null,url='';
+  function set(f){if(url)URL.revokeObjectURL(url);file=f||null;url=f?URL.createObjectURL(f):'';$(x+'PosterImg').hidden=!f;$(x+'PosterEmpty').hidden=!!f;$(x+'ClearImg').hidden=!f;$(x+'PosterTag').textContent=f?'이미지 첨부됨':'';$(x+'Pick').textContent=f?'📷 다른 이미지로':'📷 이미지 고르기';if(f)$(x+'PosterImg').src=url;else $(x+'PosterImg').removeAttribute('src')}
+  $(x+'Pick').addEventListener('click',()=>$(x+'Poster').click());
+  $(x+'Poster').addEventListener('change',()=>{const f=$(x+'Poster').files[0];if(!f)return;if(!/^image\//.test(f.type)){say('이미지 파일만 고를 수 있어요.',true);return}set(f);$(x+'Poster').value='';say('이미지를 넣었어요.')});
+  $(x+'ClearImg').addEventListener('click',()=>{set(null);say('이미지를 뺐어요.')});
+  return {get file(){return file},set}}
+/* 공유: 이미지가 있으면 이미지+문구, 없으면 문구만 */
+async function shareMsg(text,file,copied,say){
+  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});say('공유 창을 열었어요.'+(copied?' 문구도 복사해 두었으니 글이 빠지면 붙여넣어주세요.':''));return}
+      if(navigator.share){await navigator.share({text});say(file?'문구만 공유했어요. 이미지는 직접 첨부해주세요.':'공유 창을 열었어요.');return}}
+  catch(e){if(e&&e.name==='AbortError'){say('공유를 취소했어요.');return}}
+  say(copied?'이 기기는 공유 창을 지원하지 않아요. 문구를 복사했으니 붙여넣고'+(file?', 이미지는 직접 첨부해주세요.':' 보내주세요.'):'공유 창을 쓸 수 없어요. 문구 복사를 이용해주세요.',!copied)}
+const ePoster=makePoster('e',eStatus);
 function eCheck(){const miss=[];if(!$('eDate').value)miss.push('행사 날짜');if(!$('eStart').value)miss.push('시작 시간');if(!$('ePlace').value.trim())miss.push('장소');if(!$('eContent').value.trim())miss.push('행사 내용');if(miss.length){eStatus(miss.join(', ')+'을(를) 먼저 입력해주세요.',true);return false}return true}
 async function eCopyText(){const text=$('eMessage').value;try{await navigator.clipboard.writeText(text);return true}catch(e){$('eMessage').focus();$('eMessage').select();try{return document.execCommand('copy')}catch(_){return false}}}
-$('eCopy').addEventListener('click',async()=>{if(!eCheck())return;(await eCopyText())?eStatus('문구를 복사했어요. 카카오톡이나 문자에 붙여넣어주세요.'+(ePosterFile?' 이미지는 직접 첨부해주세요.':'')):eStatus('자동 복사가 제한되어 문구를 선택했어요. 길게 누르거나 Ctrl+C로 복사해주세요.',true)});
-$('eShare').addEventListener('click',async()=>{if(!eCheck())return;const text=$('eMessage').value,copied=await eCopyText();
-  try{if(ePosterFile&&navigator.canShare&&navigator.canShare({files:[ePosterFile]})){await navigator.share({files:[ePosterFile],text});eStatus('공유 창을 열었어요.'+(copied?' 문구도 복사해 두었으니 글이 빠지면 붙여넣어주세요.':''));return}
-      if(navigator.share){await navigator.share({text});eStatus(ePosterFile?'문구만 공유했어요. 이미지는 직접 첨부해주세요.':'공유 창을 열었어요.');return}}
-  catch(e){if(e&&e.name==='AbortError'){eStatus('공유를 취소했어요.');return}}
-  eStatus(copied?'이 기기는 공유 창을 지원하지 않아요. 문구를 복사했으니 붙여넣고'+(ePosterFile?', 이미지는 직접 첨부해주세요.':' 보내주세요.'):'공유 창을 쓸 수 없어요. 문구 복사를 이용해주세요.',!copied)});
-$('eReset').addEventListener('click',()=>{if(!confirm('입력한 행사 정보와 이미지를 지울까요?'))return;E_FIELDS.forEach(id=>$(id).value='');eSave();eSetPoster(null);eEdited=false;eRender();eStatus('새 행사 정보를 입력해주세요.');$('eDate').focus()});
+$('eCopy').addEventListener('click',async()=>{if(!eCheck())return;(await eCopyText())?eStatus('문구를 복사했어요. 카카오톡이나 문자에 붙여넣어주세요.'+(ePoster.file?' 이미지는 직접 첨부해주세요.':'')):eStatus('자동 복사가 제한되어 문구를 선택했어요. 길게 누르거나 Ctrl+C로 복사해주세요.',true)});
+$('eShare').addEventListener('click',async()=>{if(!eCheck())return;const copied=await eCopyText();shareMsg($('eMessage').value,ePoster.file,copied,eStatus)});
+$('eReset').addEventListener('click',()=>{if(!confirm('입력한 행사 정보와 이미지를 지울까요?'))return;E_FIELDS.forEach(id=>$(id).value='');eSave();ePoster.set(null);eEdited=false;eRender();eStatus('새 행사 정보를 입력해주세요.');$('eDate').focus()});
 eLoad();eBranch();eRender();
+const cPoster=makePoster('c',status);
+$('cShare').addEventListener('click',async()=>{if(!validate())return;saveSettings();const text=$('message').value;let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}shareMsg(text,cPoster.file,copied,status)});
 iBranch();iRender();showTab(tabFromHash());
 </script>
 </body>
