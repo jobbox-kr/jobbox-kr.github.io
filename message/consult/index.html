@@ -101,6 +101,8 @@ canvas{display:block;width:100%;height:auto}
 .actions.wrap button{flex:1 1 120px}
 .actions.wrap .primary{flex:1 1 100%}
 .textonly{flex:1 1 100%;border:2px solid var(--accent)}
+.kakao,.actions.wrap .kakao+.textonly{flex:1 1 calc(50% - 4px);background:#FEE500;color:#191919;border:0}
+.kakao+.textonly.next{background:#FEE500;outline:3px solid #191919}
 .textonly.next{background:var(--accent);color:var(--accent-ink);animation:nudge 1.2s ease-in-out 3}
 @keyframes nudge{50%{transform:scale(1.03)}}
 @media (max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static}.preview textarea{height:500px}h1{font-size:24px}}
@@ -195,7 +197,7 @@ canvas{display:block;width:100%;height:auto}
       <textarea id="message" spellcheck="false"></textarea>
       <div class="actions wrap"><button class="primary" id="cShare" type="button">카톡·문자로 보내기</button><button class="secondary" id="copy" type="button">문자 복사</button><button class="secondary" id="reset" type="button">다음 학생</button></div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
-      <details><summary>보내는 방법 · 저장 안내</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열려요. 이미지를 골랐다면 아이폰은 사진과 문구가 함께 가고, 글이 빠졌을 때만 <b>문구만 보내기</b>를 눌러주세요. 갤럭시는 카톡이 사진과 함께 온 글을 받지 않아서 <b>① 사진 보내기</b> 후 같은 대화방에 <b>② 문구 보내기</b>로 두 번 보내요. 지국명과 전화번호만 이 브라우저에 저장합니다. 학생 정보는 저장하지 않으며, 새로고침하거나 다음 학생을 누르면 지워집니다. 다른 기기·브라우저에서는 지국 정보를 다시 저장해주세요. 브라우저 데이터를 삭제하면 저장한 지국 정보도 지워집니다.</p></details>
+      <details><summary>보내는 방법 · 저장 안내</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열려요. 이미지를 골랐다면 아이폰은 사진과 문구가 함께 가고, 글이 빠졌을 때만 <b>문구만 보내기</b>를 눌러주세요. 갤럭시는 <b>📱 문자로 보내기</b>를 누르고 메시지 앱을 고르면 사진과 글이 함께 가요. 카톡은 사진과 함께 온 글을 받지 않아서 <b>카톡 ① 사진 보내기</b> 후 같은 대화방에 <b>카톡 ② 문구 보내기</b>로 두 번 보내요. 지국명과 전화번호만 이 브라우저에 저장합니다. 학생 정보는 저장하지 않으며, 새로고침하거나 다음 학생을 누르면 지워집니다. 다른 기기·브라우저에서는 지국 정보를 다시 저장해주세요. 브라우저 데이터를 삭제하면 저장한 지국 정보도 지워집니다.</p></details>
     </section>
   </div>
   </div>
@@ -291,7 +293,7 @@ canvas{display:block;width:100%;height:auto}
         <button class="secondary" id="eReset" type="button">새 행사 입력</button>
       </div>
       <div class="status" id="eStatus" role="status" aria-live="polite"></div>
-      <details><summary>보내는 방법</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열려요. 카카오톡이나 문자를 고르면 이미지와 문구가 함께 가요. 이미지를 골랐다면 아이폰은 사진과 문구가 함께 가고, 글이 빠졌을 때만 <b>문구만 보내기</b>를 눌러주세요. 갤럭시는 카톡이 사진과 함께 온 글을 받지 않아서 <b>① 사진 보내기</b> 후 같은 대화방에 <b>② 문구 보내기</b>로 두 번 보내요. PC에서는 문구 복사 후 붙여넣고, 이미지는 직접 첨부해주세요. 고른 이미지는 서버에 올라가지 않아요.</p></details>
+      <details><summary>보내는 방법</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열려요. 카카오톡이나 문자를 고르면 이미지와 문구가 함께 가요. 이미지를 골랐다면 아이폰은 사진과 문구가 함께 가고, 글이 빠졌을 때만 <b>문구만 보내기</b>를 눌러주세요. 갤럭시는 <b>📱 문자로 보내기</b>를 누르고 메시지 앱을 고르면 사진과 글이 함께 가요. 카톡은 사진과 함께 온 글을 받지 않아서 <b>카톡 ① 사진 보내기</b> 후 같은 대화방에 <b>카톡 ② 문구 보내기</b>로 두 번 보내요. PC에서는 문구 복사 후 붙여넣고, 이미지는 직접 첨부해주세요. 고른 이미지는 서버에 올라가지 않아요.</p></details>
     </section>
   </div>
   </div>
@@ -335,7 +337,7 @@ canvas{display:block;width:100%;height:auto}
         <button class="secondary" id="mClear" type="button">지우기</button>
       </div>
       <div class="status" id="mStatus" role="status" aria-live="polite"></div>
-      <details><summary>보내는 방법</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열려요. 이미지를 골랐다면 아이폰은 사진과 문구가 함께 가고, 글이 빠졌을 때만 <b>문구만 보내기</b>를 눌러주세요. 갤럭시는 카톡이 사진과 함께 온 글을 받지 않아서 <b>① 사진 보내기</b> 후 같은 대화방에 <b>② 문구 보내기</b>로 두 번 보내요. 저장한 문자와 이미지는 서버에 올라가지 않고, 이 휴대폰에서만 쓰여요.</p></details>
+      <details><summary>보내는 방법</summary><p>휴대폰에서 <b>카톡·문자로 보내기</b>를 누르면 공유 창이 열려요. 이미지를 골랐다면 아이폰은 사진과 문구가 함께 가고, 글이 빠졌을 때만 <b>문구만 보내기</b>를 눌러주세요. 갤럭시는 <b>📱 문자로 보내기</b>를 누르고 메시지 앱을 고르면 사진과 글이 함께 가요. 카톡은 사진과 함께 온 글을 받지 않아서 <b>카톡 ① 사진 보내기</b> 후 같은 대화방에 <b>카톡 ② 문구 보내기</b>로 두 번 보내요. 저장한 문자와 이미지는 서버에 올라가지 않고, 이 휴대폰에서만 쓰여요.</p></details>
     </section>
   </div>
   </div>
@@ -343,9 +345,10 @@ canvas{display:block;width:100%;height:auto}
 </main>
 <script>
 /* 갤럭시(안드로이드) 카톡은 사진과 함께 온 글을 버려서, 안드로이드에서는 사진 → 문구 두 번으로 나눠 보내요 */
-var IS_ANDROID=/Android/i.test(navigator.userAgent)&&!/[?&]together=1/.test(location.search);
-function shareData(files,text){return IS_ANDROID?{files:files}:{files:files,text:text}}
-function sentMsg(){return IS_ANDROID?'사진을 보냈어요. 같은 대화방에 ② 문구 보내기로 글을 보내주세요.':'보냈어요. 카톡에 글이 빠졌으면 아래 문구만 보내기를 눌러주세요.'}
+/* 갤럭시는 '문자로 보내기'(사진+글 함께, 메시지 앱용)와 '카톡 ①사진 ②문구'를 따로 둬요 */
+var IS_ANDROID=/Android/i.test(navigator.userAgent);
+function shareData(files,text){return {files:files,text:text}}
+function sentMsg(){return IS_ANDROID?'보냈어요. 문자(메시지 앱)는 사진과 글이 함께 가요. 카톡은 아래 카톡 ①, ② 버튼으로 보내주세요.':'보냈어요. 카톡에 글이 빠졌으면 아래 문구만 보내기를 눌러주세요.'}
 
 const $=id=>document.getElementById(id), key='kumon.consult.branch.v1';let savedBranch='',savedPhone='',timer;
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
@@ -458,7 +461,7 @@ const iFileName=()=>`스마트구몬N_설치앱_${$('iName').value.trim()||'학�
 const iBlob=()=>new Promise(r=>{iDraw();$('iCanvas').toBlob(r,'image/png')});
 $('iCopy').addEventListener('click',async()=>{if(!iCheck())return;(await iCopyText())?iStatus('문구를 복사했어요. 카카오톡이나 문자에 붙여넣어주세요.'):iStatus('자동 복사가 제한되어 문구를 선택했어요. 길게 누르거나 Ctrl+C로 복사해주세요.',true)});
 $('iSave').addEventListener('click',async()=>{if(!iCheck())return;const b=await iBlob();if(!b){iStatus('이미지를 만들지 못했어요.',true);return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=iFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);iStatus('이미지를 저장했어요. 휴대폰에서 안 되면 미리보기 이미지를 길게 눌러 저장해주세요.')});
-const iSend=twoStep('iShare',()=>$('iMessage').value,iStatus);iSend.update(true);
+const iSend=twoStep('iShare',()=>$('iMessage').value,iStatus,async()=>{if(!iCheck())return null;const b=await iBlob();return b?[new File([b],iFileName(),{type:'image/png'})]:null});iSend.update(true);
 $('iShare').addEventListener('click',async()=>{if(!iCheck())return;const text=$('iMessage').value,copied=await iCopyText(),b=await iBlob();
   const file=b?new File([b],iFileName(),{type:'image/png'}):null;
   try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share(shareData([file],text));iSend.next();iStatus(sentMsg());return}
@@ -500,12 +503,19 @@ E_FIELDS.forEach(id=>$(id).addEventListener('input',()=>{eEdited=false;eSave();e
 ['branch','phone'].forEach(id=>$(id).addEventListener('input',()=>{eBranch();if(!eEdited)eRender()}));
 
 /* 사진+문구를 함께 공유하고, 카톡에서 글이 빠졌을 때를 위해 공유 뒤 '문구만 보내기' 버튼을 띄워요 */
-function twoStep(btnId,getText,say){const main=$(btnId),tb=document.createElement('button');tb.type='button';tb.id=btnId+'Text';tb.className='secondary textonly';tb.hidden=true;main.after(tb);
+function twoStep(btnId,getText,say,getFiles){const main=$(btnId);
+  const mk=(id,cls)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className=cls;b.hidden=true;return b};
+  const kb=mk(btnId+'Kakao','secondary kakao'),tb=mk(btnId+'Text','secondary textonly');main.after(kb);kb.after(tb);
+  kb.addEventListener('click',async()=>{const files=await getFiles();if(!files||!files.length)return;
+    try{await navigator.share({files});tb.classList.add('next');say('카톡에 사진을 보냈어요. 같은 대화방에 카톡 ② 문구 보내기를 눌러주세요.')}
+    catch(e){say(e&&e.name==='AbortError'?'공유를 취소했어요.':'공유 창을 쓸 수 없어요.',!(e&&e.name==='AbortError'))}});
   tb.addEventListener('click',async()=>{const text=getText();if(!text.trim()){say('보낼 문구가 없어요.',true);return}
     try{if(!navigator.share)throw 0;await navigator.share({text});tb.classList.remove('next');say('문구를 보냈어요.')}
     catch(e){if(e&&e.name==='AbortError')say('공유를 취소했어요.');else{try{await navigator.clipboard.writeText(text)}catch(_){}say('공유 창을 쓸 수 없어요. 문구를 복사했으니 붙여넣어주세요.',true)}}});
-  return {update(has){if(IS_ANDROID){main.textContent=has?'① 사진 보내기':'카톡·문자로 보내기';tb.textContent='② 문구 보내기';tb.hidden=!has;tb.classList.remove('next')}else if(!has){tb.hidden=true;tb.classList.remove('next')}},
-          next(){if(!IS_ANDROID)tb.textContent='📝 글이 빠졌으면 문구만 보내기';tb.hidden=false;tb.classList.add('next')}}}
+  return {update(has){tb.classList.remove('next');
+      if(IS_ANDROID&&has){main.textContent='📱 문자로 보내기 (사진+글 함께)';kb.textContent='카톡 ① 사진 보내기';tb.textContent='카톡 ② 문구 보내기';kb.hidden=false;tb.hidden=false}
+      else{main.textContent='카톡·문자로 보내기';kb.hidden=true;tb.hidden=true}},
+    next(){if(IS_ANDROID)return;tb.textContent='📝 글이 빠졌으면 문구만 보내기';tb.hidden=false;tb.classList.add('next')}}}
 /* 이미지 첨부 칸 (방문 상담·행사 안내 공용) */
 function makePoster(x,say,onChange){let file=null,url='';
   function set(f){if(url)URL.revokeObjectURL(url);file=f||null;url=f?URL.createObjectURL(f):'';$(x+'PosterImg').hidden=!f;$(x+'PosterEmpty').hidden=!!f;$(x+'ClearImg').hidden=!f;$(x+'PosterTag').textContent=f?'이미지 첨부됨':'';$(x+'Pick').textContent=f?'📷 다른 이미지로':'📷 이미지 고르기';if(f)$(x+'PosterImg').src=url;else $(x+'PosterImg').removeAttribute('src');if(onChange)onChange(!!f)}
@@ -519,16 +529,16 @@ async function shareMsg(text,file,copied,say,btn){/* btn: twoStep 객체 */
       if(navigator.share){await navigator.share({text});say(file?'문구만 공유했어요. 이미지는 직접 첨부해주세요.':'공유 창을 열었어요.');return}}
   catch(e){if(e&&e.name==='AbortError'){say('공유를 취소했어요.');return}}
   say(copied?'이 기기는 공유 창을 지원하지 않아요. 문구를 복사했으니 붙여넣고'+(file?', 이미지는 직접 첨부해주세요.':' 보내주세요.'):'공유 창을 쓸 수 없어요. 문구 복사를 이용해주세요.',!copied)}
-const eSend=twoStep('eShare',()=>$('eMessage').value,eStatus);const ePoster=makePoster('e',eStatus,h=>eSend.update(h));
+const eSend=twoStep('eShare',()=>$('eMessage').value,eStatus,async()=>eCheck()&&ePoster.file?[ePoster.file]:null);const ePoster=makePoster('e',eStatus,h=>eSend.update(h));
 function eCheck(){const miss=[];if(!$('eDate').value)miss.push('행사 날짜');if(!$('eStart').value)miss.push('시작 시간');if(!$('ePlace').value.trim())miss.push('장소');if(!$('eContent').value.trim())miss.push('행사 내용');if(miss.length){eStatus(miss.join(', ')+'을(를) 먼저 입력해주세요.',true);return false}return true}
 async function eCopyText(){const text=$('eMessage').value;try{await navigator.clipboard.writeText(text);return true}catch(e){$('eMessage').focus();$('eMessage').select();try{return document.execCommand('copy')}catch(_){return false}}}
 $('eCopy').addEventListener('click',async()=>{if(!eCheck())return;(await eCopyText())?eStatus('문구를 복사했어요. 카카오톡이나 문자에 붙여넣어주세요.'+(ePoster.file?' 이미지는 직접 첨부해주세요.':'')):eStatus('자동 복사가 제한되어 문구를 선택했어요. 길게 누르거나 Ctrl+C로 복사해주세요.',true)});
 $('eShare').addEventListener('click',async()=>{if(!eCheck())return;const copied=await eCopyText();shareMsg($('eMessage').value,ePoster.file,copied,eStatus,eSend)});
 $('eReset').addEventListener('click',()=>{if(!confirm('입력한 행사 정보와 이미지를 지울까요?'))return;E_FIELDS.forEach(id=>$(id).value='');eSave();ePoster.set(null);eEdited=false;eRender();eStatus('새 행사 정보를 입력해주세요.');$('eDate').focus()});
 eLoad();eBranch();eRender();
-const cSend=twoStep('cShare',()=>$('message').value,status);const cPoster=makePoster('c',status,h=>cSend.update(h));
+const cSend=twoStep('cShare',()=>$('message').value,status,async()=>validate()&&cPoster.file?[cPoster.file]:null);const cPoster=makePoster('c',status,h=>cSend.update(h));
 /* ===== 내 안내문자 ===== */
-const mSend=twoStep('mShare',()=>mMessage(),mStatus);
+const mSend=twoStep('mShare',()=>mMessage(),mStatus,async()=>{if(!$('mText').value.trim()){mStatus('보낼 문자를 먼저 써주세요.',true);return null}return mFiles.map(f=>f.file)});
 const mKey='kumon.consult.mine.v1',mDraftKey='kumon.consult.mine.draft',M_MAX=5;let mFiles=[];
 function mStatus(t,err=false){$('mStatus').textContent=t;$('mStatus').classList.toggle('error',err)}
 function mList(){try{const x=JSON.parse(localStorage.getItem(mKey)||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}}
