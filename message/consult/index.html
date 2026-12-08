@@ -343,7 +343,7 @@ canvas{display:block;width:100%;height:auto}
 </main>
 <script>
 /* 갤럭시(안드로이드) 카톡은 사진과 함께 온 글을 버려서, 안드로이드에서는 사진 → 문구 두 번으로 나눠 보내요 */
-var IS_ANDROID=/Android/i.test(navigator.userAgent);
+var IS_ANDROID=/Android/i.test(navigator.userAgent)&&!/[?&]together=1/.test(location.search);
 function shareData(files,text){return IS_ANDROID?{files:files}:{files:files,text:text}}
 function sentMsg(){return IS_ANDROID?'사진을 보냈어요. 같은 대화방에 ② 문구 보내기로 글을 보내주세요.':'보냈어요. 카톡에 글이 빠졌으면 아래 문구만 보내기를 눌러주세요.'}
 
