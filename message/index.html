@@ -25,56 +25,56 @@ h1{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:30px;marg
 .tip{background:var(--butter);border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--ink)}
 .tip b{display:block;margin-bottom:2px}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
-.news{position:relative;background:linear-gradient(135deg,#FFE7EC,#FFF4CC);border:2px solid #F2A3B3;border-radius:22px;padding:16px 18px 14px;box-shadow:var(--shadow)}
-.news h2{margin:0 0 8px;font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:19px;display:flex;align-items:center;gap:8px;color:#24321D}
-.news h2 span{font-family:"Noto Sans KR",sans-serif;font-size:11px;font-weight:700;color:#fff;background:#E8456A;border-radius:999px;padding:3px 9px}
-.news ul{margin:0;padding-left:20px;font-size:14px;line-height:1.75;color:#24321D}
-.news li b{color:#C0335A}
-.new{font-style:normal;display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.3px;color:#fff;background:#E8456A;border-radius:999px;padding:2px 7px;animation:pop 1.6s ease-in-out infinite}
-@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.new{animation:none}}
-.tool.hot{outline:2px solid #F2A3B3}
 .feedback{margin-top:2px;line-height:1.7}.feedback a{color:var(--ink);font-weight:700}
+.tool.d .ico{background:var(--lav)}
+.guide{background:var(--card);border:2px solid var(--accent);border-radius:22px;padding:16px 18px 14px;box-shadow:var(--shadow)}
+.guide h2{margin:0 0 4px;font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:19px}
+.guide .glead{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.guide ul{margin:0;padding-left:20px;font-size:14px;line-height:1.75}
+.guide li b{margin-right:4px}.guide .red{color:#D2455A;margin:0}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>학부모 문자 도구</h1>
   <p class="sub">학부모 안내 문자를 만들어 바로 보내요</p>
-  <section class="news" id="news" data-until="2026-12-22">
-    <h2>🆕 새로 추가됐어요 <span>12월 8일</span></h2>
+  <section class="guide" aria-labelledby="gTitle">
+    <h2 id="gTitle">📖 사용안내</h2>
+    <p class="glead">이미지와 문구를 같이 보낼 때, 기기와 앱에 따라 보내는 방법이 달라요.</p>
     <ul>
-      <li><b>내 안내문자 보내기</b>가 생겼어요. 직접 쓴 안내문에 이미지를 붙여 보내고, 자주 쓰는 문자는 저장해 둘 수 있어요.</li>
-      <li><b>무료체험 이벤트 안내</b> 문자가 생겼어요. 행사 포스터와 함께 보낼 수 있어요.</li>
-      <li><b>방문 상담 안내</b>에도 이미지를 함께 보낼 수 있어요.</li>
-      <li>상담 문자에 <b>온공(온전한 공부)</b> 안내 링크가 추가됐어요.</li>
+      <li><b>문자로 보낼 때</b> 문구와 사진을 한 번에 보낼 수 있어요.</li>
+      <li><b>아이폰·아이패드(iOS)</b> 문자, 카톡 모두 문구와 사진을 한 번에 보낼 수 있어요.</li>
+      <li><b>갤럭시</b> 문자는 문구와 이미지를 한 번에 보낼 수 있어요. 카톡은 문구와 이미지를 <b class="red">따로</b> 보내야 해요.</li>
     </ul>
   </section>
-  <a class="tool p" href="./consult/?v=1208i">
+  <a class="tool p" href="./consult/?v=1218">
     <span class="ico">💬</span>
-    <span class="txt"><b>방문 상담 안내<em class="new" data-new>NEW</em></b><small>상담 일시·장소를 넣고 이미지와 함께 보내요</small></span>
+    <span class="txt"><b>방문 상담 안내</b><small>상담 일시·장소를 넣고 이미지와 함께 보내요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
-  <a class="tool b" href="./consult/?v=1208i#install">
+  <a class="tool b" href="./consult/?v=1218#install">
     <span class="ico">📱</span>
     <span class="txt"><b>스마트구몬N 설치 안내</b><small>회원번호와 설치할 앱을 골라 문자·이미지를 보내요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
-  <a class="tool g hot" href="./consult/?v=1208i#event">
+  <a class="tool g" href="./consult/?v=1218#event">
     <span class="ico">🎉</span>
-    <span class="txt"><b>무료체험 이벤트 안내<em class="new" data-new>NEW</em></b><small>행사 일시·장소·내용을 넣고 포스터와 함께 보내요</small></span>
+    <span class="txt"><b>무료체험 이벤트 안내</b><small>행사 일시·장소·내용을 넣고 포스터와 함께 보내요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
-  <a class="tool m hot" href="./consult/?v=1208i#mine">
+  <a class="tool m" href="./consult/?v=1218#mine">
     <span class="ico">✏️</span>
-    <span class="txt"><b>내 안내문자 보내기<em class="new" data-new>NEW</em></b><small>직접 쓴 안내문에 이미지를 붙여 보내고, 자주 쓰는 문자는 저장해요</small></span>
+    <span class="txt"><b>내 안내문자 보내기</b><small>직접 쓴 안내문에 이미지를 붙여 보내고, 자주 쓰는 문자는 저장해요</small></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+  <a class="tool d" href="./consult/?v=1218#devices">
+    <span class="ico">📋</span>
+    <span class="txt"><b>스마트구몬 사용가능기기</b><small>안드로이드 패드·아이패드 지원 기기를 모델번호로 찾아봐요</small></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
   <div class="tip"><b>처음 쓰실 때</b>방문 상담 안내 화면에서 <b style="display:inline">지국명과 전화번호</b>를 한 번 저장해 주세요. 이 휴대폰에만 저장되고, 모든 문자에 자동으로 들어가요. 학생 정보는 저장되지 않아요.</div>
   <p class="foot">즐겨찾기나 홈 화면에 추가해 두면 편해요</p>
   <p class="foot feedback">사용하시다가 수정사항 발견하시면<br><a href="mailto:606549@kyowon.co.kr?subject=%5B%ED%95%99%EB%B6%80%EB%AA%A8%20%EB%AC%B8%EC%9E%90%20%EB%8F%84%EA%B5%AC%5D%20%EC%88%98%EC%A0%95%EC%82%AC%ED%95%AD">606549@kyowon.co.kr</a> 로 메일주세요.</p>
 </main>
-<script>/* 새 소식은 data-until 날짜까지만 보여요 */
-(function(){var n=document.getElementById('news');if(!n)return;var u=new Date(n.dataset.until+'T23:59:59');if(new Date()>u){n.remove();document.querySelectorAll('[data-new]').forEach(function(e){e.remove()});document.querySelectorAll('.hot').forEach(function(e){e.classList.remove('hot')})}})();</script>
 </body>
 </html>
